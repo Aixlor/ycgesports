@@ -1,0 +1,9 @@
+﻿node_modules/
+desktop_app/node_modules/
+desktop_app/dist/
+desktop_app/release/
+desktop_app/web/
+DOWNLOAD_READY/
+*.exe
+*.zip
+*.blockmap

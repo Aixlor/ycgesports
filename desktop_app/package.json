@@ -1,0 +1,66 @@
+{
+  "name": "ycg-desktop-app",
+  "version": "1.0.0",
+  "description": "Desktop wrapper for the YCG website",
+  "author": "YCG",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "prepare:web": "node scripts/prepare-web.js",
+    "start": "npm run prepare:web && electron .",
+    "dist": "npm run dist:installer",
+    "dist:portable": "npm run prepare:web && electron-builder --win portable",
+    "dist:installer": "npm run prepare:web && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  },
+  "devDependencies": {
+    "electron": "^37.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.ycg.desktop",
+    "productName": "YCG Esports",
+    "artifactName": "YCG-Esports-${version}-${arch}.${ext}",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "web/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "YCG Esports",
+      "runAfterFinish": true
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://example.com/ycg-updates/"
+      }
+    ]
+  }
+}

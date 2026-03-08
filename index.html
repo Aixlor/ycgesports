@@ -1,0 +1,359 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YCG Esports</title>
+    <link rel="stylesheet" href="css/auth.css">
+    <style>
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #121212;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    background-color: #1e1e1e;
+    padding: 20px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    display: inline-block;
+    color: #00d4ff;
+    font-size: 2em;
+}
+
+nav ul {
+    list-style: none;
+    float: right;
+}
+
+nav ul li {
+    display: inline;
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #00d4ff;
+}
+
+/* Hero */
+#hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 100px 0 80px;
+    text-align: center;
+}
+
+#hero h2 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+#hero p {
+    font-size: 1.2em;
+}
+
+/* Sections */
+section {
+    padding: 80px 0;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: #00d4ff;
+}
+
+/* Team */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.team-member {
+    background-color: #1e1e1e;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.team-member img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Shop */
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.shop-item {
+    background-color: #1e1e1e;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.shop-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.shop-item button {
+    background-color: #00d4ff;
+    color: #121212;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.shop-item button:hover {
+    background-color: #0099cc;
+}
+
+/* Social */
+.social-links {
+    text-align: center;
+}
+
+.social-links a {
+    display: inline-block;
+    margin: 0 10px;
+    padding: 10px 20px;
+    background-color: #00d4ff;
+    color: #121212;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.social-links a:hover {
+    background-color: #0099cc;
+}
+
+/* Footer */
+footer {
+    background-color: #1e1e1e;
+    padding: 20px 0;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header h1 {
+        display: block;
+        text-align: center;
+    }
+
+    nav ul {
+        float: none;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    nav ul li {
+        display: block;
+        margin: 10px 0;
+    }
+
+    #hero h2 {
+        font-size: 2em;
+    }
+
+    section h2 {
+        font-size: 2em;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>YCG Esports</h1>
+            <nav>
+                <ul>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#social">Social</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="signup-btn" onclick="openLoginModal('signup')">Sign Up</button>
+                    <button class="login-btn" onclick="openLoginModal('signin')">Login</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <h2>Welcome to YCG Esports</h2>
+            <p>Join the ultimate gaming experience.</p>
+        </div>
+    </section>
+
+    <section id="team">
+        <div class="container">
+            <h2>Our Team</h2>
+            <p>Meet the YCG Esports team members.</p>
+            <div class="team-grid">
+                <div class="team-member">
+                    <h3>Ducky</h3>
+                    <p>Role: Founder & CEO</p>
+                </div>
+                <div class="team-member">
+                    <h3>Duracell</h3>
+                    <p>Role: Ownership Team</p>
+                </div>
+                <div class="team-member">
+                    <h3>Dragon Fishy</h3>
+                    <p>Role: Ownership Team</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="shop">
+        <div class="container">
+            <h2>Merchandise Store</h2>
+            <p>Browse and buy our team gear.</p>
+            <div class="shop-grid">
+                <div class="shop-item">
+                    <img src="https://via.placeholder.com/300x200?text=YCG+Shirt" alt="YCG Shirt">
+                    <h3>YCG Shirt</h3>
+                    <p>$25.00</p>
+                    <button>Buy Now</button>
+                </div>
+                <div class="shop-item">
+                    <img src="https://via.placeholder.com/300x200?text=YCG+Hoodie" alt="YCG Hoodie">
+                    <h3>YCG Hoodie</h3>
+                    <p>$50.00</p>
+                    <button>Buy Now</button>
+                </div>
+                <div class="shop-item">
+                    <img src="https://via.placeholder.com/300x200?text=YCG+Accessory" alt="YCG Accessory">
+                    <h3>YCG Accessory</h3>
+                    <p>$15.00</p>
+                    <button>Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="social">
+        <div class="container">
+            <h2>Follow Us</h2>
+            <div class="social-links">
+                <a href="https://discord.gg/zb549dH6nd" target="_blank">Discord</a>
+                <a href="#" target="_blank">Twitter</a>
+                <a href="#" target="_blank">YouTube</a>
+                <a href="#" target="_blank">TikTok</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLoginModal()">&times;</span>
+            <h2>Account</h2>
+            <div class="auth-tabs">
+                <button type="button" id="signinTab" class="auth-tab active" onclick="switchAuthTab('signin')">Sign In</button>
+                <button type="button" id="signupTab" class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+            </div>
+            <div id="authMessage" class="auth-message"></div>
+
+            <form id="signinForm" class="auth-form active" onsubmit="handleSignIn(event)">
+                <div class="form-group">
+                    <label for="signinIdentity">Username or Email</label>
+                    <input type="text" id="signinIdentity" name="signinIdentity" required>
+                </div>
+                <div class="form-group">
+                    <label for="signinPassword">Password</label>
+                    <input type="password" id="signinPassword" name="signinPassword" required>
+                </div>
+                <button type="submit" class="login-btn-form">Sign In</button>
+            </form>
+
+            <form id="signupForm" class="auth-form" onsubmit="handleSignUp(event)">
+                <div class="form-group">
+                    <label for="signupUsername">Username</label>
+                    <input type="text" id="signupUsername" name="signupUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" name="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" name="signupPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPasswordConfirm">Confirm Password</label>
+                    <input type="password" id="signupPasswordConfirm" name="signupPasswordConfirm" required>
+                </div>
+                <button type="submit" class="login-btn-form">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 YCG Esports. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+// Smooth scrolling for navigation links
+document.querySelectorAll('nav a').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        target.scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+    </script>
+    <script src="js/sync-config.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
+
+
