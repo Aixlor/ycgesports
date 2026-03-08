@@ -1,6 +1,6 @@
 {
   "name": "ycg-desktop-app",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Desktop wrapper for the YCG website",
   "author": "YCG",
   "private": true,
@@ -55,12 +55,6 @@
       "createStartMenuShortcut": true,
       "shortcutName": "YCG Esports",
       "runAfterFinish": true
-    },
-    "publish": [
-      {
-        "provider": "generic",
-        "url": "https://example.com/ycg-updates/"
-      }
-    ]
+    }
   }
 }
